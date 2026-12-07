@@ -1,0 +1,19 @@
+# Configuración local (contiene credenciales de tu base de datos)
+config/database.php
+
+# Archivos subidos por usuarios (se conservan .gitkeep y .htaccess)
+public/assets/uploads/*
+!public/assets/uploads/.gitkeep
+!public/assets/uploads/.htaccess
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Dependencias (por si en el futuro usas Composer o npm)
+vendor/
+node_modules/
+.env

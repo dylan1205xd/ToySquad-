@@ -1,0 +1,16 @@
+CORRECCION DEL LOGIN - ToySquad MVC
+
+Causa: en app/Controllers/DashboardController.php, routeByRole() mostraba el dashboard
+y luego seguia ejecutando SessionManager::logout() + redirect('login'). La sesion se
+destruia en cada carga y siempre volvias al login. Ahora cada rama termina con return.
+
+Instalacion (XAMPP):
+ 1. Copia la carpeta ToySquad_MVC a C:\xampp\htdocs\
+ 2. Enciende Apache y MySQL.
+ 3. phpMyAdmin -> Importar -> database/TOYSQUAD.sql  (crea la base `toysquad`, 23 tablas)
+ 4. Revisa config/database.php (host, puerto, usuario, clave).
+ 5. Prueba la conexion: http://localhost/ToySquad_MVC/public/index.php?r=diagnostico
+ 6. Entra: http://localhost/ToySquad_MVC/
+    admin@toysquad.com  (o "admin")    / ToySquad#2026  -> panel administrador
+    cliente@toysquad.com (o "cliente") / ToySquad#2026  -> tienda cliente
+Al publicar: pon 'debug' => false en config/database.php.

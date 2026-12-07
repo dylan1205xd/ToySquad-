@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ToySquad | Error</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"></head>
+<body class="bg-dark text-light"><main class="container py-5"><div class="card bg-black text-light border-secondary p-4"><h1 class="h3">ToySquad</h1><p><?= e($message ?? 'Se produjo un error.') ?></p><a class="btn btn-primary align-self-start" href="<?= e(url('login')) ?>">Volver al inicio de sesión</a></div></main></body></html>

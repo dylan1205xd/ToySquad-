@@ -1,0 +1,41 @@
+<?php
+namespace App\Core;
+
+use PDO;
+use PDOException;
+
+final class Database
+{
+    private static ?PDO $connection = null;
+
+    private function __construct() {}
+
+    public static function debug(): bool
+    {
+        $config = require dirname(__DIR__, 2) . '/config/database.php';
+        return (bool) ($config['debug'] ?? false);
+    }
+
+    public static function getConnection(): PDO
+    {
+        if (self::$connection instanceof PDO) {
+            return self::$connection;
+        }
+
+        $config = require dirname(__DIR__, 2) . '/config/database.php';
+        $dsn = sprintf(
+            'mysql:host=%s;port=%d;dbname=%s;charset=%s',
+            $config['host'],
+            (int) ($config['port'] ?? 3306),
+            $config['database'],
+            $config['charset']
+        );
+
+        self::$connection = new PDO($dsn, $config['username'], $config['password'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+        return self::$connection;
+    }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToySquad</title>
+    <link rel="icon" href="assets/favicon.ico">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Iconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Tipografía Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Estilos propios -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= NAVEGACIÓN ================= -->
+    <nav class="barra navbar navbar-expand-lg">
+        <div class="contenedor d-flex flex-wrap align-items-center w-100">
+
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo.png" alt="ToySquad - Figuras, Cartas, Coleccionables">
+            </a>
+
+            <button class="navbar-toggler ms-auto" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                    style="filter: invert(1);">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                <ul class="navbar-nav ms-lg-5 me-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><i class="bi-house-door"></i> Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#marvel"><i class="bi-shield-shaded"></i> Marvel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dc"><i class="bi-lightning-charge"></i> DC</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#anime"><i class="bi-fire"></i> Anime</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tarjetas"><i class="bi-card-heading"></i> Tarjetas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros"><i class="bi-info-circle"></i> Nosotros</a>
+                    </li>
+
+                    <!-- Perfil -->
+                    <li class="nav-item dropdown" id="navPerfil">
+                        <a class="nav-link" href="login.html"><i class="bi-person"></i> Perfil</a>
+                    </li>
+
+                    <!-- Carrito -->
+                    <li class="nav-item dropdown">
+                        <button class="btn-carrito" type="button" id="carritoBoton"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi-cart"></i>
+                            <span id="contadorCarrito" class="badge-carrito">0</span>
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end menu-carrito p-3"
+                             id="carritoMenu" style="width: 350px; max-width: 90vw;">
+
+                            <h5 class="mb-3"><i class="bi-cart"></i> Mi carrito</h5>
+
+                            <div id="productosCarrito">
+                                <p class="text-muted">Tu carrito está vacío.</p>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between">
+                                <strong>Total:</strong>
+                                <strong id="totalCarrito">$0</strong>
+                            </div>
+
+                            <button type="button" class="btn-principal w-100 mt-3 justify-content-center"
+                                    onclick="comprarCarrito()">
+                                Comprar
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Buscador -->
+                <div class="buscador">
+                    <i class="bi-search"></i>
+                    <input type="search" placeholder="Buscar figuras o cartas...">
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ================= HERO / BANNER (carrusel) ================= -->
+    <header class="hero carousel slide" id="heroCarrusel" data-bs-ride="carousel" data-bs-interval="6000">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarrusel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarrusel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarrusel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <!-- SLIDE 1: Goku / Dragon Ball Z -->
+            <div class="carousel-item active">
+                <div class="slide">
+                    <img class="slide-imagen" src="assets/img/hero-goku.jpg" alt="Goku - Dragon Ball Z">
+                    <div class="slide-texto">
+                        <p class="saludo">Bienvenido a</p>
+                        <h1 class="titulo">Toy<span>Squad</span></h1>
+                        <h2 class="subtitulo">El lugar de los coleccionistas</h2>
+                        <p class="descripcion">
+                            Figuras de acción y cartas coleccionables de tus universos
+                            favoritos: Marvel, DC, Star Wars, Anime y más.
+                        </p>
+                        <a href="#anime" class="btn-principal">Explorar Anime <i class="bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Marvel -->
+            <div class="carousel-item">
+                <div class="slide tema-marvel">
+                    <img class="slide-imagen" src="assets/img/ironman.jpg" alt="Iron Man">
+                    <div class="slide-texto">
+                        <p class="saludo">Universo Marvel</p>
+                        <h1 class="titulo">Héroes <span>legendarios</span></h1>
+                        <h2 class="subtitulo">Figuras para tu vitrina</h2>
+                        <a href="#marvel" class="btn-principal">Ver Marvel <i class="bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Star Wars -->
+            <div class="carousel-item">
+                <div class="slide tema-starwars">
+                    <img class="slide-imagen" src="assets/img/vader.jpg" alt="Darth Vader">
+                    <div class="slide-texto">
+                        <p class="saludo">Galaxia muy, muy lejana</p>
+                        <h1 class="titulo">Star <span>Wars</span></h1>
+                        <h2 class="subtitulo">Lado oscuro, gran colección</h2>
+                        <a href="#productos" class="btn-principal">Ver Star Wars <i class="bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarrusel" data-bs-slide="prev" aria-label="Anterior">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarrusel" data-bs-slide="next" aria-label="Siguiente">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </header>
+
+
+    <!-- ================= CATEGORÍAS ================= -->
+    <section class="categorias">
+        <div class="contenedor">
+            <div class="fila">
+                <a href="#marvel" class="cat cat-marvel"><img src="assets/img/cat-marvel.png" alt=""><span>Marvel</span></a>
+                <a href="#dc" class="cat cat-dc"><img src="assets/img/cat-dc.png" alt=""><span>DC</span></a>
+                <a href="#productos" class="cat cat-sw"><img src="assets/img/cat-starwars.png" alt=""><span>Star Wars</span></a>
+                <a href="#anime" class="cat cat-anime"><img src="assets/img/cat-anime.png" alt=""><span>Anime</span></a>
+                <a href="#tarjetas" class="cat cat-cartas"><img src="assets/img/cat-cartas.png" alt=""><span>Cartas</span></a>
+                <a href="#productos" class="cat cat-fig"><img src="assets/img/cat-figuras.png" alt=""><span>Figuras</span></a>
+                <a href="#productos" class="cat cat-col"><img src="assets/img/cat-coleccionables.png" alt=""><span>Coleccionables</span></a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SECCIÓN MARVEL (Héroes y Villanos) ================= -->
+    <section id="marvel" class="py-4">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h2><i class="bi-shield-shaded" style="color: #ff3366;"></i> Sección Marvel (Héroes y Villanos)</h2>
+            </div>
+            <div class="grilla-productos">
+                <p class="grilla-vacia">Cargando productos…</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SECCIÓN DC (Héroes y Villanos) ================= -->
+    <section id="dc" class="py-4 border-top border-secondary">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h2><i class="bi-lightning-charge" style="color: #1e6fd9;"></i> Sección DC (Héroes y Villanos)</h2>
+            </div>
+            <div class="grilla-productos">
+                <p class="grilla-vacia">Cargando productos…</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SECCIÓN ANIME ================= -->
+    <section id="anime" class="py-4 border-top border-secondary">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h2><i class="bi-fire" style="color: #ff9900;"></i> Figuras de Distintos Animes</h2>
+            </div>
+            <div class="grilla-productos">
+                <p class="grilla-vacia">Cargando productos…</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SECCIÓN TARJETAS ================= -->
+    <section id="tarjetas" class="py-4 border-top border-secondary">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h2><i class="bi-card-heading" style="color: #a569ff;"></i> Tarjetas y Coleccionables</h2>
+            </div>
+            <div class="grilla-productos">
+                <p class="grilla-vacia">Cargando productos…</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= ACERCA DE NOSOTROS ================= -->
+    <section class="nosotros" id="nosotros">
+                <div class="contenedor">
+            <h2><i class="bi-info-circle"></i> Acerca de Nosotros</h2>
+            <p>
+               Somos Scrum 8, el equipo detrás de este espacio creado para coleccionistas como tú. Nuestra misión es ayudarte a descubrir y ampliar tu colección de figuras de acción al mejor precio, con los mejores héroes, villanos y personajes de anime.
+Este proyecto fue desarrollado por Dylan Sánchez Rodríguez, Manuel Fernando Plaza Ducuara y Ronaldo Mendoza Cerón.            </p>
+        </div>
+    </section>
+
+
+    <!-- ================= PIE DE PÁGINA ================= -->
+    <footer class="pie">
+        <div class="contenedor">
+            Copyright &copy; ToySquad 2026
+        </div>
+    </footer>
+
+
+        <!-- ================= VENTANA DE COMPRA ================= -->
+    <div class="modal fade modal-compra" id="modalCompra" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="formCompra">
+                    <div class="modal-header">
+                        <div>
+                            <h5 class="modal-title">Finalizar compra</h5>
+                            <small id="compraResumen" class="text-muted"></small>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="compraError" class="login-mensaje error" role="alert" hidden></div>
+
+                        <label class="campo"><span>Dirección de entrega *</span>
+                            <input type="text" id="compraDireccion" maxlength="150" placeholder="Calle 10 # 5-20, apto 301" required></label>
+                        <div class="row g-2">
+                            <div class="col-md-6"><label class="campo"><span>Barrio *</span>
+                                <input type="text" id="compraBarrio" maxlength="60" required></label></div>
+                            <div class="col-md-6"><label class="campo"><span>Ciudad *</span>
+                                <input type="text" id="compraCiudad" maxlength="60" value="Bogotá" required></label></div>
+                        </div>
+                        <label class="campo"><span>Departamento *</span>
+                            <input type="text" id="compraDepartamento" maxlength="60" value="Cundinamarca" required></label>
+                        <label class="campo"><span>Referencia (opcional)</span>
+                            <input type="text" id="compraReferencia" maxlength="150" placeholder="Portería, casa azul, etc."></label>
+                        <label class="campo"><span>Método de pago *</span>
+                            <select id="compraMetodo" required></select></label>
+                        <label class="campo mb-0"><span>Observaciones (opcional)</span>
+                            <textarea id="compraObservaciones" rows="2" maxlength="500"></textarea></label>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" id="compraBoton" class="btn-principal">Confirmar pedido <i class="bi-check2"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/catalogo.js"></script>
+</body>
+</html>
